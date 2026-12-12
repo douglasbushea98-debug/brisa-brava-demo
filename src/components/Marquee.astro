@@ -1,0 +1,14 @@
+---
+const items = ['CAFECITO', 'COLADA', 'CORTADITO', 'CAFÉ CON LECHE', 'PASTELITOS', 'CUBAN COFFEE'];
+const separator = ' · ';
+const trackContent = items.join(separator) + separator;
+---
+
+<div class="bg-espresso text-paper py-3 overflow-hidden select-none" aria-hidden="true">
+  <div class="marquee-track font-mono text-sm md:text-base uppercase tracking-[0.25em] whitespace-nowrap">
+    <span>{trackContent}</span>
+    <span>{trackContent}</span>
+    <span>{trackContent}</span>
+    <span>{trackContent}</span>
+  </div>
+</div>

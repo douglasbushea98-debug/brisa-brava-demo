@@ -1,0 +1,201 @@
+---
+import { u } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Marquee from '../components/Marquee.astro';
+
+const steps = [
+  { num: '01', title: 'Source', desc: 'We buy green beans directly from small farms in Colombia, Brazil, Guatemala, and Mexico. Relationships matter more than volume. We visit when we can and always pay above fair-trade rates.' },
+  { num: '02', title: 'Roast', desc: 'Every batch goes through our 15-kilo drum roaster. Tico handles the dark roasts, Marisol the mediums and single origins. We roast by ear, smell, and crack. No algorithmic nonsense.' },
+  { num: '03', title: 'Rest', desc: 'Fresh-roasted beans need 24 to 48 hours to degas before they\'re at their best. We date every bag and never sell anything more than two weeks off the roaster.' },
+  { num: '04', title: 'Brew', desc: 'At the ventanita, every cafecito is pulled to order. The espumita, that sweet, golden foam, gets whipped by hand with demerara sugar. No machine does it like a hand does.' },
+];
+
+const values = [
+  { title: 'Small on purpose', desc: 'We don\'t franchise. We don\'t do drive-throughs. One window, one roaster, two siblings who know your name. That\'s the whole operation, and that\'s how we like it.' },
+  { title: 'Neighborhood first', desc: 'Calle Ocho is home, not a backdrop. We sponsor the local domino league, host Saturday cupping classes, and keep prices where the barrio can afford a daily cafecito.' },
+  { title: 'No shortcuts', desc: 'We roast in-house, whip espumita by hand, and source directly. It\'s slower. It\'s harder. And you can taste the difference in every single cup.' },
+];
+---
+
+<BaseLayout title="About" description="The story behind Brisa Brava: family, a 15-kilo drum roaster, and the best Cuban coffee on Calle Ocho.">
+
+  <!-- Page Header -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-12 md:pt-20 pb-10">
+    <p class="font-mono text-xs uppercase tracking-widest text-coral mb-4">Our Story</p>
+    <h1 class="text-6xl sm:text-7xl md:text-8xl font-bold leading-[0.85] print-offset">Two siblings,<br/>one drum.</h1>
+  </section>
+
+  <Marquee />
+
+  <!-- Origin Story -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 md:py-24">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-6">
+        <span class="stamp text-teal border-teal mb-4">The Beginning</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-6">Westchester, 2016.</h2>
+        <p class="text-lg leading-relaxed text-espresso/80 mb-4">
+          It started with a craigslist roaster and a garage that smelled like burnt sugar for three straight months. Marisol Abreu had just quit her accounting job. Her brother Tico had been roasting coffee as a hobby since high school. Badly at first, then obsessively, then pretty damn well.
+        </p>
+        <p class="text-lg leading-relaxed text-espresso/80 mb-4">
+          They pooled their savings, bought a beat-up 5-kilo drum, and started selling bags at the Westchester farmers' market. The bags had hand-drawn labels. The coffee was rough around the edges. People loved it anyway.
+        </p>
+        <p class="text-lg leading-relaxed text-espresso/80">
+          Word got around. The farmers' market booth turned into wholesale accounts. The 5-kilo drum became a 15-kilo drum. And in 2021, they signed the lease on a tiny storefront on Calle Ocho, an old ventanita window that hadn't served coffee in twenty years.
+        </p>
+      </div>
+      <div class="md:col-span-5 md:col-start-8">
+        <!-- Roaster drum illustration -->
+        <svg viewBox="0 0 300 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-xs mx-auto" aria-label="Illustration of a coffee roaster drum">
+          <!-- Base/stand -->
+          <rect x="80" y="280" width="140" height="8" rx="2" fill="#2C1810"/>
+          <rect x="100" y="260" width="8" height="28" fill="#2C1810"/>
+          <rect x="192" y="260" width="8" height="28" fill="#2C1810"/>
+          <!-- Drum body -->
+          <ellipse cx="150" cy="170" rx="90" ry="85" fill="#1A120D"/>
+          <ellipse cx="150" cy="170" rx="82" ry="78" fill="#2C1810"/>
+          <!-- Drum details -->
+          <ellipse cx="150" cy="170" rx="65" ry="62" stroke="#C4A882" stroke-width="1" fill="none" opacity="0.3"/>
+          <line x1="150" y1="95" x2="150" y2="245" stroke="#C4A882" stroke-width="0.5" opacity="0.2"/>
+          <line x1="70" y1="170" x2="230" y2="170" stroke="#C4A882" stroke-width="0.5" opacity="0.2"/>
+          <!-- Drum door -->
+          <circle cx="150" cy="170" r="30" stroke="#C4A882" stroke-width="2" fill="none"/>
+          <circle cx="150" cy="170" r="6" fill="#C4A882"/>
+          <!-- Handle -->
+          <line x1="240" y1="170" x2="270" y2="170" stroke="#2C1810" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="275" cy="170" r="8" fill="#2C1810"/>
+          <circle cx="275" cy="170" r="4" fill="#C4A882"/>
+          <!-- Chimney/exhaust -->
+          <rect x="130" y="60" width="12" height="35" fill="#2C1810"/>
+          <rect x="126" y="55" width="20" height="10" rx="2" fill="#1A120D"/>
+          <!-- Steam/smoke -->
+          <path d="M136 50 C134 35, 140 25, 136 10" stroke="#D94F30" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4"/>
+          <path d="M148 48 C150 30, 144 20, 150 5" stroke="#D94F30" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4"/>
+          <!-- Temperature gauge -->
+          <circle cx="85" cy="130" r="12" stroke="#C4A882" stroke-width="1.5" fill="#1A120D"/>
+          <line x1="85" y1="130" x2="85" y2="122" stroke="#D94F30" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Label -->
+          <text x="150" y="310" text-anchor="middle" font-family="serif" font-size="12" fill="#2C1810" font-weight="bold">15-KILO DRUM</text>
+          <text x="150" y="325" text-anchor="middle" font-family="monospace" font-size="8" fill="#C4A882">EST. 2016</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calle Ocho chapter -->
+  <section class="bg-paper-dark py-16 md:py-24">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-5 order-2 md:order-1">
+          <!-- Ventanita illustration -->
+          <svg viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-xs mx-auto" aria-label="Illustration of Brisa Brava ventanita storefront">
+            <!-- Building wall -->
+            <rect width="280" height="320" fill="#EBE0CE"/>
+            <rect x="10" y="10" width="260" height="300" fill="#F5EDDF" stroke="#2C1810" stroke-width="2"/>
+            <!-- Window frame -->
+            <rect x="40" y="80" width="200" height="140" rx="4" fill="#2C1810"/>
+            <rect x="48" y="88" width="184" height="124" rx="2" fill="#F5EDDF"/>
+            <!-- Awning -->
+            <path d="M20 75 L140 55 L260 75 L260 90 L20 90 Z" fill="#D94F30"/>
+            <path d="M20 90 L60 75 L100 90 L140 75 L180 90 L220 75 L260 90" stroke="#F5EDDF" stroke-width="1.5" fill="none"/>
+            <!-- Counter -->
+            <rect x="30" y="215" width="220" height="10" rx="2" fill="#C4A882"/>
+            <!-- Sign above -->
+            <text x="140" y="45" text-anchor="middle" font-family="serif" font-weight="bold" font-size="18" fill="#2C1810">BRISA BRAVA</text>
+            <text x="140" y="62" text-anchor="middle" font-family="monospace" font-size="8" fill="#D94F30" letter-spacing="2">COFFEE ROASTERS</text>
+            <!-- Stool -->
+            <circle cx="100" cy="260" r="12" fill="#2C1810"/>
+            <rect x="97" y="272" width="6" height="30" fill="#2C1810"/>
+            <circle cx="180" cy="260" r="12" fill="#2C1810"/>
+            <rect x="177" y="272" width="6" height="30" fill="#2C1810"/>
+            <!-- Address -->
+            <text x="140" y="310" text-anchor="middle" font-family="monospace" font-size="7" fill="#C4A882">1418 SW 8TH ST · LITTLE HAVANA</text>
+          </svg>
+        </div>
+        <div class="md:col-span-6 md:col-start-7 order-1 md:order-2">
+          <span class="stamp text-coral border-coral mb-4">Chapter Two</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-6">Calle Ocho, 2021.</h2>
+          <p class="text-lg leading-relaxed text-espresso/80 mb-4">
+            The ventanita was everything they wanted: tiny, street-facing, right in the heart of Little Havana. No dining room, no pretension. Just a window, a La Marzocca, and the drum roaster visible in the back.
+          </p>
+          <p class="text-lg leading-relaxed text-espresso/80 mb-4">
+            Regulars started showing up before the paint was dry. Construction workers at 6:30am, abuelitas at 8, remote workers with laptops balanced on the counter by 9. The colada trays for nearby offices started selling out by noon.
+          </p>
+          <p class="text-lg leading-relaxed text-espresso/80">
+            Five years later, the formula hasn't changed. Marisol handles sourcing, finance, and the lighter roasts. Tico runs the drum and pulls espresso. And the ventanita stays open seven days a week, because Calle Ocho doesn't take days off.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="double-rule max-w-7xl mx-auto"/>
+
+  <!-- The Roasting Process -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 md:py-24">
+    <div class="mb-12">
+      <span class="stamp text-mango border-mango mb-3">From Green to Cup</span>
+      <h2 class="text-4xl sm:text-5xl font-bold mt-4">How we roast.</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {steps.map(step => (
+        <div class="relative">
+          <span class="font-display text-7xl font-bold text-espresso/8 absolute -top-6 -left-2 select-none" aria-hidden="true">{step.num}</span>
+          <div class="relative pt-8 pl-1">
+            <h3 class="font-display text-2xl font-bold mb-3">{step.title}</h3>
+            <p class="text-sm leading-relaxed text-espresso/70">{step.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="bg-espresso text-paper py-16 md:py-24">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="mb-12">
+        <span class="stamp text-mango border-mango mb-3">What We Believe</span>
+        <h2 class="text-4xl sm:text-5xl font-bold mt-4 text-paper">Our values.</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-10">
+        {values.map(val => (
+          <div class="border-t-3 border-coral pt-6">
+            <h3 class="font-display text-2xl font-bold text-paper mb-3">{val.title}</h3>
+            <p class="text-cafe text-sm leading-relaxed">{val.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Saturday Cupping Class CTA -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 md:py-24">
+    <div class="max-w-2xl">
+      <span class="stamp text-teal border-teal mb-4">Every Saturday · 10am</span>
+      <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-4">Cupping class.</h2>
+      <p class="text-lg leading-relaxed text-espresso/80 mb-6">
+        Want to know the difference between a washed Colombian and a natural Brazilian? Join Tico for a Saturday cupping. It's free, it's casual, and you'll leave knowing exactly which roast is yours. Space is limited to eight people, so just show up early.
+      </p>
+      <a href={u("/visit")} class="inline-block bg-espresso text-paper font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-coral transition-colors">
+        Plan Your Visit
+      </a>
+    </div>
+  </section>
+
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('h1', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out' });
+
+      document.querySelectorAll('section').forEach(section => {
+        gsap.from(section, {
+          scrollTrigger: { trigger: section, start: 'top 85%', once: true },
+          y: 30, opacity: 0, duration: 0.7, ease: 'power2.out',
+        });
+      });
+    }
+  </script>
+</BaseLayout>

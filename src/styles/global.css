@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F5EDDF;
+  --color-espresso: #2C1810;
+  --color-coral: #D94F30;
+  --color-teal: #3A8C7E;
+  --color-mango: #E8A838;
+  --color-cafe: #C4A882;
+  --color-roast: #1A120D;
+  --color-paper-dark: #EBE0CE;
+
+  --font-display: "Bodoni Moda", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Base styles */
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-espresso);
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Paper grain texture overlay — visible but subtle noise */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+/* Misregistered print effect for select headings — uses text-shadow
+   so the ghost layer always matches the real text's line breaks. */
+.print-offset {
+  text-shadow: 3px 2px 0 color-mix(in srgb, var(--color-coral) 40%, transparent);
+}
+
+/* Editorial staggered drink cards — "What we pour" */
+.pour-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .pour-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .pour-grid {
+    grid-template-columns: 5fr 7fr 6fr 5fr;
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .pour-grid > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .pour-grid > :nth-child(2) { grid-column: 2 / span 2; grid-row: 1 / span 2; }
+  .pour-grid > :nth-child(3) { grid-column: 4; grid-row: 1; }
+  .pour-grid > :nth-child(4) { grid-column: 1; grid-row: 2; }
+}
+.pour-card { padding: 1.25rem; }
+.pour-card--lg { padding: 1.75rem; }
+.pour-card--tilt { transform: rotate(-1.5deg); }
+@media (min-width: 1024px) {
+  .pour-card--sm { margin-top: 0; }
+  .pour-grid > :nth-child(3) { margin-top: 2rem; }
+  .pour-grid > :nth-child(4) { margin-top: -0.5rem; }
+}
+
+/* Stamp/badge element */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  padding: 0.15em 0.5em;
+  transform: rotate(-3deg);
+  line-height: 1.4;
+}
+
+/* Ticket price tag */
+.price-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background: var(--color-espresso);
+  color: var(--color-paper);
+  padding: 0.2em 0.6em;
+  transform: rotate(-2deg);
+  font-size: 0.85rem;
+}
+
+/* Thick rules */
+.thick-rule {
+  border: none;
+  height: 3px;
+  background: var(--color-espresso);
+}
+
+.double-rule {
+  border: none;
+  height: 3px;
+  background: var(--color-espresso);
+  box-shadow: 0 4px 0 var(--color-paper), 0 7px 0 var(--color-espresso);
+  margin-bottom: 10px;
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 20s linear infinite;
+}
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-coral);
+  color: var(--color-paper);
+}
+
+/* Smooth link transitions */
+a {
+  transition: color 0.2s ease;
+}

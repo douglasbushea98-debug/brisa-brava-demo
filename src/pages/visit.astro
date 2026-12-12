@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Marquee from '../components/Marquee.astro';
+---
+
+<BaseLayout title="Visit & Order" description="Hours, location, and ordering info for Brisa Brava Coffee Roasters on Calle Ocho, Miami.">
+
+  <!-- Page Header -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-12 md:pt-20 pb-10">
+    <p class="font-mono text-xs uppercase tracking-widest text-coral mb-4">Find the Ventanita</p>
+    <h1 class="text-6xl sm:text-7xl md:text-8xl font-bold leading-[0.85] print-offset">Come through.</h1>
+  </section>
+
+  <Marquee />
+
+  <!-- Hours & Location -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 md:py-24">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5">
+        <span class="stamp text-teal border-teal mb-4">Hours</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-6">When we're open.</h2>
+        <div class="space-y-3 mb-8">
+          <div class="flex justify-between items-center border-b border-espresso/10 pb-3">
+            <span class="font-mono text-sm">Monday – Saturday</span>
+            <span class="font-mono text-sm font-bold">6:30 am – 3:00 pm</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-espresso/10 pb-3">
+            <span class="font-mono text-sm">Sunday</span>
+            <span class="font-mono text-sm font-bold">7:00 am – 1:00 pm</span>
+          </div>
+        </div>
+
+        <span class="stamp text-coral border-coral mb-4">Location</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-4">Where to find us.</h2>
+        <address class="not-italic text-lg text-espresso/80 mb-2">
+          1418 SW 8th St Suite B<br/>
+          Miami, FL 33135
+        </address>
+        <p class="text-sm text-espresso/50 mb-6">Little Havana, right on Calle Ocho. Look for the red awning and the line out front.</p>
+        <div class="font-mono text-sm space-y-1 text-espresso/70">
+          <p>Phone: <a href="tel:305-555-0142" class="text-coral hover:text-espresso transition-colors">305-555-0142</a></p>
+          <p>Email: <a href="mailto:hola@brisabrava.example" class="text-coral hover:text-espresso transition-colors">hola@brisabrava.example</a></p>
+        </div>
+
+        <div class="mt-8 p-4 bg-paper-dark border-l-3 border-mango">
+          <p class="font-mono text-xs uppercase tracking-widest text-mango mb-1">Saturday Special</p>
+          <p class="text-sm text-espresso/80">Free cupping class with Tico every Saturday at 10am. Space for 8, first come, first served.</p>
+        </div>
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <!-- Stylized map SVG -->
+        <svg viewBox="0 0 440 380" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" aria-label="Stylized map showing Brisa Brava location on Calle Ocho in Little Havana, Miami">
+          <rect width="440" height="380" rx="6" fill="#EBE0CE" stroke="#2C1810" stroke-width="2"/>
+          <!-- Map title -->
+          <text x="220" y="30" text-anchor="middle" font-family="monospace" font-size="9" fill="#2C1810" letter-spacing="3" opacity="0.5">LITTLE HAVANA · MIAMI</text>
+          <!-- Major streets -->
+          <line x1="0" y1="190" x2="440" y2="190" stroke="#C4A882" stroke-width="24"/>
+          <line x1="220" y1="40" x2="220" y2="380" stroke="#C4A882" stroke-width="14"/>
+          <!-- Minor streets -->
+          <line x1="90" y1="40" x2="90" y2="380" stroke="#C4A882" stroke-width="6" opacity="0.35"/>
+          <line x1="350" y1="40" x2="350" y2="380" stroke="#C4A882" stroke-width="6" opacity="0.35"/>
+          <line x1="0" y1="110" x2="440" y2="110" stroke="#C4A882" stroke-width="6" opacity="0.25"/>
+          <line x1="0" y1="280" x2="440" y2="280" stroke="#C4A882" stroke-width="6" opacity="0.25"/>
+          <!-- Street labels -->
+          <text x="400" y="183" font-family="monospace" font-size="9" fill="#2C1810" opacity="0.6">SW 8TH ST</text>
+          <text x="400" y="197" font-family="monospace" font-size="7" fill="#D94F30" opacity="0.8">CALLE OCHO</text>
+          <text x="224" y="55" font-family="monospace" font-size="7" fill="#2C1810" opacity="0.4" transform="rotate(90, 224, 55)">14TH AVE</text>
+          <text x="94" y="55" font-family="monospace" font-size="6" fill="#2C1810" opacity="0.3" transform="rotate(90, 94, 55)">15TH AVE</text>
+          <!-- Surrounding blocks -->
+          <rect x="110" y="55" width="90" height="45" rx="2" fill="#2C1810" opacity="0.05"/>
+          <rect x="240" y="55" width="90" height="45" rx="2" fill="#2C1810" opacity="0.05"/>
+          <rect x="110" y="125" width="90" height="50" rx="2" fill="#2C1810" opacity="0.05"/>
+          <rect x="240" y="125" width="90" height="50" rx="2" fill="#2C1810" opacity="0.05"/>
+          <rect x="110" y="210" width="90" height="55" rx="2" fill="#2C1810" opacity="0.05"/>
+          <rect x="240" y="210" width="90" height="55" rx="2" fill="#2C1810" opacity="0.05"/>
+          <rect x="110" y="295" width="90" height="45" rx="2" fill="#2C1810" opacity="0.05"/>
+          <rect x="240" y="295" width="90" height="45" rx="2" fill="#2C1810" opacity="0.05"/>
+          <!-- Location pin -->
+          <circle cx="220" cy="185" r="22" fill="#D94F30"/>
+          <circle cx="220" cy="185" r="10" fill="#F5EDDF"/>
+          <text x="220" y="189" text-anchor="middle" font-family="serif" font-weight="bold" font-size="11" fill="#D94F30">BB</text>
+          <!-- Pin shadow -->
+          <ellipse cx="220" cy="210" rx="14" ry="3" fill="#2C1810" opacity="0.1"/>
+          <!-- Label -->
+          <rect x="145" y="230" width="150" height="36" rx="3" fill="#2C1810"/>
+          <text x="220" y="248" text-anchor="middle" font-family="serif" font-weight="bold" font-size="11" fill="#F5EDDF">BRISA BRAVA</text>
+          <text x="220" y="260" text-anchor="middle" font-family="monospace" font-size="7" fill="#E8A838">COFFEE ROASTERS</text>
+          <!-- Decorative palms -->
+          <circle cx="340" cy="130" r="4" fill="#3A8C7E" opacity="0.35"/>
+          <circle cx="100" cy="250" r="4" fill="#3A8C7E" opacity="0.35"/>
+          <circle cx="360" cy="300" r="3" fill="#3A8C7E" opacity="0.25"/>
+          <!-- Compass -->
+          <circle cx="390" cy="340" r="16" stroke="#2C1810" stroke-width="1" fill="none" opacity="0.2"/>
+          <text x="390" y="332" text-anchor="middle" font-family="monospace" font-size="7" fill="#2C1810" opacity="0.3">N</text>
+          <line x1="390" y1="335" x2="390" y2="345" stroke="#2C1810" stroke-width="1" opacity="0.2"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <hr class="double-rule max-w-7xl mx-auto"/>
+
+  <!-- Parking & Getting There -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-12 md:py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-6">Getting here.</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div>
+        <h3 class="font-mono text-xs uppercase tracking-widest text-coral mb-2">Driving</h3>
+        <p class="text-sm text-espresso/70">Street parking on SW 8th St and side streets. Metered until 6pm weekdays. The lot behind the building sometimes has open spots.</p>
+      </div>
+      <div>
+        <h3 class="font-mono text-xs uppercase tracking-widest text-coral mb-2">Transit</h3>
+        <p class="text-sm text-espresso/70">Bus routes 8, 11, and 208 stop within a block. The closest Metrorail station is Brickell. It's a short ride-share from there.</p>
+      </div>
+      <div>
+        <h3 class="font-mono text-xs uppercase tracking-widest text-coral mb-2">On Foot</h3>
+        <p class="text-sm text-espresso/70">We're walkable from most of Little Havana. Look for the red awning and the aroma. You'll find us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order / Inquiry Form -->
+  <section id="order" class="bg-espresso text-paper py-16 md:py-24">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-5">
+          <span class="stamp text-mango border-mango mb-4">Get in Touch</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-4 mb-4 text-paper">Order ahead or ask us anything.</h2>
+          <p class="text-cafe leading-relaxed mb-6">
+            Planning a catering order? Want to reserve spots for the Saturday cupping? Just have a question? Drop us a line and we'll get back to you, usually within a few hours during business hours.
+          </p>
+          <p class="text-cafe/50 text-sm font-mono">
+            Or just walk up to the window. We don't bite.
+          </p>
+        </div>
+        <div class="md:col-span-6 md:col-start-7">
+          <form id="contact-form" class="space-y-5">
+            <div>
+              <label for="name" class="block font-mono text-xs uppercase tracking-widest text-mango mb-2">Name</label>
+              <input type="text" id="name" name="name" required class="w-full bg-roast border border-cafe/30 text-paper px-4 py-3 font-mono text-sm focus:border-mango focus:outline-none placeholder-cafe/40" placeholder="Your name"/>
+            </div>
+            <div>
+              <label for="email" class="block font-mono text-xs uppercase tracking-widest text-mango mb-2">Email</label>
+              <input type="email" id="email" name="email" required class="w-full bg-roast border border-cafe/30 text-paper px-4 py-3 font-mono text-sm focus:border-mango focus:outline-none placeholder-cafe/40" placeholder="you@example.com"/>
+            </div>
+            <div>
+              <label for="subject" class="block font-mono text-xs uppercase tracking-widest text-mango mb-2">What's this about?</label>
+              <select id="subject" name="subject" class="w-full bg-roast border border-cafe/30 text-paper px-4 py-3 font-mono text-sm focus:border-mango focus:outline-none">
+                <option value="catering">Catering order</option>
+                <option value="cupping">Saturday cupping reservation</option>
+                <option value="wholesale">Wholesale inquiry</option>
+                <option value="general">Just saying hi</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block font-mono text-xs uppercase tracking-widest text-mango mb-2">Message</label>
+              <textarea id="message" name="message" rows="4" required class="w-full bg-roast border border-cafe/30 text-paper px-4 py-3 font-mono text-sm focus:border-mango focus:outline-none placeholder-cafe/40 resize-y" placeholder="Tell us what you need..."></textarea>
+            </div>
+            <button type="submit" class="bg-coral text-paper font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-mango hover:text-espresso transition-colors cursor-pointer">
+              Send Message
+            </button>
+            <div id="form-message" class="hidden border border-mango/50 bg-mango/10 text-mango px-4 py-3 font-mono text-sm">
+              This is a demo. Nothing was sent.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-coral text-paper py-14 md:py-16">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mb-3">See you at the ventanita.</h2>
+      <p class="font-mono text-sm text-paper/80">1418 SW 8th St Suite B · Miami, FL 33135</p>
+    </div>
+  </section>
+
+  <script>
+    // Form demo handler
+    const form = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+    if (form && formMessage) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formMessage.classList.remove('hidden');
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.textContent = 'Demo Only';
+          btn.disabled = true;
+          btn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      });
+    }
+  </script>
+
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('h1', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out' });
+
+      document.querySelectorAll('section').forEach(section => {
+        gsap.from(section, {
+          scrollTrigger: { trigger: section, start: 'top 85%', once: true },
+          y: 30, opacity: 0, duration: 0.7, ease: 'power2.out',
+        });
+      });
+    }
+  </script>
+</BaseLayout>

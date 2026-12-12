@@ -1,0 +1,51 @@
+---
+import { u } from '../lib/url';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-roast text-paper pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 mb-12">
+      <!-- Brand -->
+      <div>
+        <p class="font-display text-3xl font-bold mb-4">Brisa Brava</p>
+        <p class="text-cafe text-sm leading-relaxed max-w-xs">
+          Small-batch Cuban-style coffee, roasted with care on Calle Ocho. Every cup tells a story.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-mango mb-4">Pages</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href={u("/")} class="text-cafe hover:text-paper transition-colors">Home</a></li>
+          <li><a href={u("/menu")} class="text-cafe hover:text-paper transition-colors">Menu</a></li>
+          <li><a href={u("/about")} class="text-cafe hover:text-paper transition-colors">About</a></li>
+          <li><a href={u("/reviews")} class="text-cafe hover:text-paper transition-colors">Reviews</a></li>
+          <li><a href={u("/visit")} class="text-cafe hover:text-paper transition-colors">Visit & Order</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-mango mb-4">Find Us</p>
+        <address class="not-italic text-sm text-cafe space-y-1">
+          <p>1418 SW 8th St Suite B</p>
+          <p>Miami, FL 33135</p>
+          <p class="mt-3">
+            <a href="tel:305-555-0142" class="hover:text-paper transition-colors">305-555-0142</a>
+          </p>
+          <p>
+            <a href="mailto:hola@brisabrava.example" class="hover:text-paper transition-colors">hola@brisabrava.example</a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-cafe/30 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cafe/70">
+      <p>&copy; {year} Brisa Brava Coffee Roasters</p>
+      <p class="text-center">Demo site &mdash; fictional business, made for a design portfolio.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,163 @@
+---
+import { u } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Marquee from '../components/Marquee.astro';
+
+const reviews = [
+  {
+    text: "Best cortadito outside of my abuela's kitchen. I bring the whole office a colada every Friday. It's the only reason they like me.",
+    name: "Carolina M.",
+    location: "Brickell",
+    highlight: "the only reason they like me",
+    drink: "Colada",
+  },
+  {
+    text: "I drove past three Starbucks and a Panera to get here. Worth every mile. The Madrugada beans changed my home espresso game completely.",
+    name: "Jorge R.",
+    location: "Coral Gables",
+    highlight: "changed my home espresso game",
+    drink: "Madrugada Beans",
+  },
+  {
+    text: "Took my parents here when they visited from New Jersey. My mom cried. Said it tasted like her childhood in Havana. Marisol came out and hugged her. That's the kind of place this is.",
+    name: "Diana L.",
+    location: "Wynwood",
+    highlight: "tasted like her childhood in Havana",
+    drink: "Café con Leche",
+  },
+  {
+    text: "The guayaba y queso pastelito alone is worth the trip. The cortadito is what keeps me coming back three times a week. My cardiologist has concerns. I do not.",
+    name: "Roberto F.",
+    location: "Little Havana",
+    highlight: "My cardiologist has concerns. I do not.",
+    drink: "Cortadito + Pastelito",
+  },
+  {
+    text: "I ordered a colada tray for a client meeting and suddenly everyone wanted to know where it came from. Closed the deal. Coincidence? I think not.",
+    name: "Alejandra S.",
+    location: "Downtown Miami",
+    highlight: "Closed the deal",
+    drink: "Colada Tray",
+  },
+  {
+    text: "Tico let me try a sample straight off the roaster once. Still chasing that high. The Saturday cupping class is the best free thing in Miami. Don't tell too many people.",
+    name: "Marcus T.",
+    location: "Coconut Grove",
+    highlight: "best free thing in Miami",
+    drink: "Saturday Cupping",
+  },
+  {
+    text: "I'm a decaf person (don't judge) and their Siesta blend is the first decaf that doesn't taste like a compromise. I actually look forward to my afternoon cup now.",
+    name: "Patricia V.",
+    location: "South Beach",
+    highlight: "doesn't taste like a compromise",
+    drink: "Siesta Decaf",
+  },
+  {
+    text: "My morning routine: park on 8th, walk up to the ventanita, cafecito and a tostada. Three minutes, two dollars fifty, and my whole day is better. This is what Miami coffee should be.",
+    name: "Tomás G.",
+    location: "Westchester",
+    highlight: "my whole day is better",
+    drink: "Cafecito + Tostada",
+  },
+];
+---
+
+<BaseLayout title="Reviews" description="What Miami says about Brisa Brava Coffee Roasters. Real reviews from our ventanita regulars.">
+
+  <!-- Page Header -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-12 md:pt-20 pb-10">
+    <p class="font-mono text-xs uppercase tracking-widest text-coral mb-4">Word of Mouth</p>
+    <h1 class="text-6xl sm:text-7xl md:text-8xl font-bold leading-[0.85] print-offset">People talk.</h1>
+    <p class="mt-6 text-lg max-w-2xl text-espresso/70">We don't advertise. Never have. But somehow the ventanita stays busy, probably because of people like these.</p>
+  </section>
+
+  <Marquee />
+
+  <!-- Featured / Pull Quote -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 md:py-24">
+    <blockquote class="max-w-4xl border-l-4 border-coral pl-6 md:pl-10">
+      <p class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05]">
+        &ldquo;{reviews[2].text}&rdquo;
+      </p>
+      <footer class="mt-6 flex flex-wrap items-center gap-3">
+        <span class="font-mono text-sm font-bold">{reviews[2].name}</span>
+        <span class="text-espresso/30">·</span>
+        <span class="font-mono text-sm text-espresso/60">{reviews[2].location}</span>
+        <span class="stamp text-teal border-teal text-[0.55rem]">{reviews[2].drink}</span>
+      </footer>
+    </blockquote>
+  </section>
+
+  <hr class="double-rule max-w-7xl mx-auto"/>
+
+  <!-- Reviews Grid — deliberately NOT a 3-card grid. Staggered, editorial layout -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 md:py-24">
+    <div class="space-y-0">
+      {reviews.map((review, i) => {
+        // Alternate: wide left, narrow right, full-width, etc.
+        const patterns = [
+          'md:w-2/3 md:ml-0',       // left-aligned wide
+          'md:w-1/2 md:ml-auto',     // right-aligned narrow
+          'md:w-3/4 md:mx-auto',     // centered wide
+          'md:w-2/5 md:ml-0',        // left-aligned narrow
+          'md:w-3/5 md:ml-auto',     // right-aligned medium
+          'md:w-2/3 md:mx-auto',     // centered medium
+          'md:w-1/2 md:ml-0',        // left-aligned narrow
+          'md:w-3/4 md:ml-auto',     // right-aligned wide
+        ];
+        const pattern = patterns[i % patterns.length];
+        const isEven = i % 2 === 0;
+
+        return (
+          <div class={`${pattern} py-8 md:py-10 border-b border-espresso/10`}>
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="stamp text-teal border-teal text-[0.55rem]">{review.drink}</span>
+              <span class="font-mono text-xs text-espresso/40">{review.location}</span>
+            </div>
+            <blockquote>
+              <p class={`font-display font-bold leading-[1.1] mb-4 ${i === 0 || i === 4 ? 'text-2xl sm:text-3xl' : i === 3 || i === 7 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl md:text-4xl'}`}>
+                &ldquo;{review.text}&rdquo;
+              </p>
+            </blockquote>
+            <footer class="font-mono text-sm">
+              <span class="font-bold">{review.name}</span>
+            </footer>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-coral text-paper py-16 md:py-20">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+      <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Be the next one to tell a friend.</h2>
+      <p class="font-mono text-sm uppercase tracking-widest text-paper/80 mb-8">Walk up to the ventanita and find out what the fuss is about.</p>
+      <a href={u("/visit")} class="inline-block bg-paper text-espresso font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-espresso hover:text-paper transition-colors">
+        Visit Brisa Brava
+      </a>
+    </div>
+  </section>
+
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('h1', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out' });
+
+      document.querySelectorAll('blockquote').forEach((quote, i) => {
+        gsap.from(quote, {
+          scrollTrigger: { trigger: quote, start: 'top 85%', once: true },
+          x: i % 2 === 0 ? -30 : 30,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+        });
+      });
+    }
+  </script>
+</BaseLayout>

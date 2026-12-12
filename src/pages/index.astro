@@ -1,0 +1,398 @@
+---
+import { u } from '../lib/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Marquee from '../components/Marquee.astro';
+---
+
+<BaseLayout title="Home">
+
+  <!-- Hero -->
+  <section class="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-12 md:pt-20 pb-16 md:pb-24 overflow-visible">
+    <div class="relative">
+      <!-- Large vintage coffee-bag label SVG — overlaps headline area -->
+      <div class="hidden md:block absolute -right-8 lg:-right-16 -top-8 lg:-top-12 w-[420px] lg:w-[520px] xl:w-[580px] z-10 pointer-events-none select-none" aria-hidden="true">
+        <svg viewBox="0 0 500 560" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full rotate-[4deg] drop-shadow-xl">
+          <!-- Bag shape -->
+          <rect x="20" y="30" width="460" height="500" rx="8" fill="#EBE0CE" stroke="#2C1810" stroke-width="4"/>
+          <!-- Torn/scalloped top edge -->
+          <path d="M20 50 Q40 30 60 50 Q80 30 100 50 Q120 30 140 50 Q160 30 180 50 Q200 30 220 50 Q240 30 260 50 Q280 30 300 50 Q320 30 340 50 Q360 30 380 50 Q400 30 420 50 Q440 30 460 50 Q478 30 480 50" stroke="#2C1810" stroke-width="2" fill="none"/>
+          <!-- Inner ornate border -->
+          <rect x="45" y="65" width="410" height="445" rx="5" stroke="#2C1810" stroke-width="2" fill="none"/>
+          <rect x="52" y="72" width="396" height="431" rx="3" stroke="#2C1810" stroke-width="1" fill="none"/>
+          <!-- Palm fronds - left -->
+          <g opacity="0.18">
+            <path d="M55 90 C30 140 25 200 40 260 C50 220 65 170 85 130 C70 160 60 200 55 240 C65 200 80 160 100 130" stroke="#3A8C7E" stroke-width="2.5" fill="none"/>
+            <path d="M55 90 C45 130 50 170 65 210 C60 170 65 140 80 110" stroke="#3A8C7E" stroke-width="2" fill="none"/>
+            <path d="M60 100 C40 150 38 210 50 270" stroke="#3A8C7E" stroke-width="1.5" fill="none"/>
+          </g>
+          <!-- Palm fronds - right -->
+          <g opacity="0.18">
+            <path d="M445 90 C470 140 475 200 460 260 C450 220 435 170 415 130 C430 160 440 200 445 240 C435 200 420 160 400 130" stroke="#3A8C7E" stroke-width="2.5" fill="none"/>
+            <path d="M445 90 C455 130 450 170 435 210 C440 170 435 140 420 110" stroke="#3A8C7E" stroke-width="2" fill="none"/>
+            <path d="M440 100 C460 150 462 210 450 270" stroke="#3A8C7E" stroke-width="1.5" fill="none"/>
+          </g>
+          <!-- Sun rays behind center -->
+          <g opacity="0.08">
+            <line x1="250" y1="180" x2="250" y2="90" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="310" y2="100" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="350" y2="140" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="370" y2="200" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="190" y2="100" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="130" y2="140" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="130" y2="200" stroke="#E8A838" stroke-width="18"/>
+          </g>
+          <!-- Main title text -->
+          <text x="250" y="170" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="900" font-size="62" fill="#2C1810" letter-spacing="2">BRISA</text>
+          <text x="250" y="232" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="900" font-size="62" fill="#2C1810" letter-spacing="2">BRAVA</text>
+          <!-- Decorative rules around title -->
+          <line x1="90" y1="130" x2="410" y2="130" stroke="#2C1810" stroke-width="2"/>
+          <line x1="90" y1="136" x2="410" y2="136" stroke="#2C1810" stroke-width="0.75"/>
+          <line x1="90" y1="248" x2="410" y2="248" stroke="#2C1810" stroke-width="0.75"/>
+          <line x1="90" y1="254" x2="410" y2="254" stroke="#2C1810" stroke-width="2"/>
+          <!-- Subtitle -->
+          <text x="250" y="108" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" fill="#D94F30" letter-spacing="8">COFFEE ROASTERS</text>
+          <text x="250" y="276" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="400" font-size="10" fill="#2C1810" letter-spacing="6">SMALL BATCH · CUBAN STYLE</text>
+          <!-- Stamp badge — EST. 2016 CALLE OCHO -->
+          <g transform="translate(250, 360)">
+            <circle r="72" stroke="#D94F30" stroke-width="3" fill="none"/>
+            <circle r="65" stroke="#D94F30" stroke-width="1" fill="none"/>
+            <circle r="62" stroke="#D94F30" stroke-width="0.5" fill="none" stroke-dasharray="3 3"/>
+            <!-- Star decorations -->
+            <text x="-52" y="5" font-family="serif" font-size="14" fill="#D94F30">&#9733;</text>
+            <text x="42" y="5" font-family="serif" font-size="14" fill="#D94F30">&#9733;</text>
+            <!-- Curved text — top arc: EST. 2016 -->
+            <path id="stamp-top" d="M-50,-20 A55,55 0 0,1 50,-20" fill="none"/>
+            <text font-family="'JetBrains Mono', monospace" font-weight="700" font-size="12" fill="#D94F30" letter-spacing="3">
+              <textPath href="#stamp-top" startOffset="50%" text-anchor="middle">EST. 2016</textPath>
+            </text>
+            <!-- Curved text — bottom arc: CALLE OCHO -->
+            <path id="stamp-bottom" d="M-50,25 A55,55 0 0,0 50,25" fill="none"/>
+            <text font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" fill="#D94F30" letter-spacing="2">
+              <textPath href="#stamp-bottom" startOffset="50%" text-anchor="middle">CALLE OCHO</textPath>
+            </text>
+            <!-- Center text -->
+            <text y="-3" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="900" font-size="22" fill="#D94F30">MIAMI</text>
+            <text y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7" fill="#D94F30" letter-spacing="2">LITTLE HAVANA</text>
+          </g>
+          <!-- Coffee bean illustrations at bottom -->
+          <g transform="translate(170, 460)" opacity="0.25">
+            <ellipse cx="0" cy="0" rx="12" ry="18" fill="#2C1810" transform="rotate(-20)"/>
+            <line x1="-2" y1="-14" x2="-2" y2="14" stroke="#EBE0CE" stroke-width="1.5" transform="rotate(-20)"/>
+          </g>
+          <g transform="translate(250, 470)" opacity="0.2">
+            <ellipse cx="0" cy="0" rx="10" ry="15" fill="#2C1810" transform="rotate(10)"/>
+            <line x1="0" y1="-12" x2="0" y2="12" stroke="#EBE0CE" stroke-width="1.5" transform="rotate(10)"/>
+          </g>
+          <g transform="translate(330, 458)" opacity="0.25">
+            <ellipse cx="0" cy="0" rx="12" ry="18" fill="#2C1810" transform="rotate(25)"/>
+            <line x1="1" y1="-14" x2="1" y2="14" stroke="#EBE0CE" stroke-width="1.5" transform="rotate(25)"/>
+          </g>
+          <!-- Net weight text -->
+          <text x="250" y="505" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#C4A882" letter-spacing="3">NET WT 12 OZ (340g)</text>
+        </svg>
+      </div>
+
+      <!-- Sticker badge #1 — rotated, top-left of label area -->
+      <div class="hidden lg:block absolute right-[2%] top-[52%] z-20 pointer-events-none select-none" aria-hidden="true">
+        <div class="bg-mango text-espresso font-mono text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rotate-[12deg] shadow-md">
+          House Roasted
+        </div>
+      </div>
+
+      <!-- Sticker badge #2 -->
+      <div class="hidden lg:block absolute right-[22%] -bottom-2 z-20 pointer-events-none select-none" aria-hidden="true">
+        <div class="bg-coral text-paper font-mono text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 -rotate-[6deg] shadow-md">
+          100% Arabica
+        </div>
+      </div>
+
+      <!-- Headline content — left-aligned, asymmetric -->
+      <div class="relative z-[5] max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-widest text-coral mb-4">Small-batch · Calle Ocho · Miami</p>
+        <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.85] print-offset">
+          Cuban coffee, roasted with <em class="italic text-coral">alma.</em>
+        </h1>
+        <p class="mt-8 text-lg md:text-xl max-w-xl leading-relaxed text-espresso/80">
+          From a 15-kilo drum in Little Havana to your cortadito. We roast every bean ourselves. Dark, bold, unapologetically Cuban.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={u("/menu")} class="inline-block bg-espresso text-paper font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-coral transition-colors">
+            See the Menu
+          </a>
+          <a href={u("/visit")} class="inline-block border-2 border-espresso text-espresso font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-espresso hover:text-paper transition-colors">
+            Visit Us
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile: show label illustration below headline -->
+      <div class="md:hidden mt-10 flex justify-center" aria-hidden="true">
+        <svg viewBox="0 0 500 560" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-72 rotate-[3deg]">
+          <rect x="20" y="30" width="460" height="500" rx="8" fill="#EBE0CE" stroke="#2C1810" stroke-width="4"/>
+          <path d="M20 50 Q40 30 60 50 Q80 30 100 50 Q120 30 140 50 Q160 30 180 50 Q200 30 220 50 Q240 30 260 50 Q280 30 300 50 Q320 30 340 50 Q360 30 380 50 Q400 30 420 50 Q440 30 460 50 Q478 30 480 50" stroke="#2C1810" stroke-width="2" fill="none"/>
+          <rect x="45" y="65" width="410" height="445" rx="5" stroke="#2C1810" stroke-width="2" fill="none"/>
+          <rect x="52" y="72" width="396" height="431" rx="3" stroke="#2C1810" stroke-width="1" fill="none"/>
+          <g opacity="0.18"><path d="M55 90 C30 140 25 200 40 260 C50 220 65 170 85 130" stroke="#3A8C7E" stroke-width="2.5" fill="none"/></g>
+          <g opacity="0.18"><path d="M445 90 C470 140 475 200 460 260 C450 220 435 170 415 130" stroke="#3A8C7E" stroke-width="2.5" fill="none"/></g>
+          <g opacity="0.08">
+            <line x1="250" y1="180" x2="250" y2="90" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="310" y2="100" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="190" y2="100" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="350" y2="140" stroke="#E8A838" stroke-width="18"/>
+            <line x1="250" y1="180" x2="130" y2="140" stroke="#E8A838" stroke-width="18"/>
+          </g>
+          <line x1="90" y1="130" x2="410" y2="130" stroke="#2C1810" stroke-width="2"/>
+          <line x1="90" y1="136" x2="410" y2="136" stroke="#2C1810" stroke-width="0.75"/>
+          <text x="250" y="108" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="700" font-size="11" fill="#D94F30" letter-spacing="8">COFFEE ROASTERS</text>
+          <text x="250" y="170" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="900" font-size="62" fill="#2C1810" letter-spacing="2">BRISA</text>
+          <text x="250" y="232" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="900" font-size="62" fill="#2C1810" letter-spacing="2">BRAVA</text>
+          <line x1="90" y1="248" x2="410" y2="248" stroke="#2C1810" stroke-width="0.75"/>
+          <line x1="90" y1="254" x2="410" y2="254" stroke="#2C1810" stroke-width="2"/>
+          <text x="250" y="276" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#2C1810" letter-spacing="6">SMALL BATCH · CUBAN STYLE</text>
+          <g transform="translate(250, 360)">
+            <circle r="72" stroke="#D94F30" stroke-width="3" fill="none"/>
+            <circle r="65" stroke="#D94F30" stroke-width="1" fill="none"/>
+            <circle r="62" stroke="#D94F30" stroke-width="0.5" fill="none" stroke-dasharray="3 3"/>
+            <text x="-52" y="5" font-family="serif" font-size="14" fill="#D94F30">&#9733;</text>
+            <text x="42" y="5" font-family="serif" font-size="14" fill="#D94F30">&#9733;</text>
+            <path id="stamp-top-m" d="M-50,-20 A55,55 0 0,1 50,-20" fill="none"/>
+            <text font-family="'JetBrains Mono', monospace" font-weight="700" font-size="12" fill="#D94F30" letter-spacing="3">
+              <textPath href="#stamp-top-m" startOffset="50%" text-anchor="middle">EST. 2016</textPath>
+            </text>
+            <path id="stamp-bottom-m" d="M-50,25 A55,55 0 0,0 50,25" fill="none"/>
+            <text font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" fill="#D94F30" letter-spacing="2">
+              <textPath href="#stamp-bottom-m" startOffset="50%" text-anchor="middle">CALLE OCHO</textPath>
+            </text>
+            <text y="-3" text-anchor="middle" font-family="'Bodoni Moda', serif" font-weight="900" font-size="22" fill="#D94F30">MIAMI</text>
+            <text y="14" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7" fill="#D94F30" letter-spacing="2">LITTLE HAVANA</text>
+          </g>
+          <text x="250" y="505" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#C4A882" letter-spacing="3">NET WT 12 OZ (340g)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Decorative bean -->
+    <svg viewBox="0 0 40 56" class="absolute -bottom-6 left-[15%] w-10 opacity-20 rotate-12" aria-hidden="true">
+      <ellipse cx="20" cy="28" rx="16" ry="24" fill="#2C1810"/>
+      <line x1="20" y1="6" x2="20" y2="50" stroke="#F5EDDF" stroke-width="2"/>
+    </svg>
+  </section>
+
+  <Marquee />
+
+  <!-- Story Teaser -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 md:py-28">
+    <div class="grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-5 md:col-start-1">
+        <!-- Ventanita illustration -->
+        <svg viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-sm mx-auto" aria-label="Illustration of a ventanita coffee window">
+          <rect width="320" height="260" fill="#EBE0CE"/>
+          <rect x="60" y="30" width="200" height="170" rx="6" fill="#2C1810" stroke="#2C1810" stroke-width="4"/>
+          <rect x="68" y="38" width="184" height="154" rx="3" fill="#F5EDDF"/>
+          <path d="M40 30 L160 10 L280 30 L280 50 L40 50 Z" fill="#D94F30"/>
+          <path d="M40 50 L80 30 L120 50 L160 30 L200 50 L240 30 L280 50" stroke="#F5EDDF" stroke-width="2" fill="none"/>
+          <rect x="50" y="195" width="220" height="12" rx="2" fill="#C4A882"/>
+          <rect x="90" y="175" width="20" height="20" rx="3" fill="#2C1810"/>
+          <rect x="150" y="175" width="20" height="20" rx="3" fill="#2C1810"/>
+          <rect x="210" y="175" width="20" height="20" rx="3" fill="#2C1810"/>
+          <text x="160" y="90" text-anchor="middle" font-family="serif" font-weight="bold" font-size="22" fill="#2C1810">BRISA BRAVA</text>
+          <text x="160" y="115" text-anchor="middle" font-family="monospace" font-size="10" fill="#D94F30" letter-spacing="3">CAFÉ · VENTANITA</text>
+          <path d="M290 20 C270 40, 285 60, 300 50 C280 70, 295 90, 310 80" stroke="#3A8C7E" stroke-width="2" fill="none" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <span class="stamp text-coral border-coral mb-4">Est. 2016</span>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mt-4 mb-6 print-offset">
+          From a garage<br/>to Calle Ocho.
+        </h2>
+        <p class="text-lg leading-relaxed text-espresso/80 mb-4">
+          Siblings Marisol and Tico Abreu started roasting in a Westchester garage in 2016 with a hand-me-down drum and a belief: Miami deserved better cafecito. By 2021, they'd landed a spot on Calle Ocho, a walk-up ventanita with a few stools and a whole lot of sabor.
+        </p>
+        <p class="text-lg leading-relaxed text-espresso/80 mb-6">
+          We still roast every batch ourselves on a 15-kilo drum. No shortcuts, no corporate blend. Just Cuban coffee the way it should taste.
+        </p>
+        <a href={u("/about")} class="font-mono text-sm uppercase tracking-widest text-coral hover:text-espresso transition-colors border-b-2 border-coral pb-1">
+          Read the full story →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="double-rule max-w-7xl mx-auto"/>
+
+  <!-- Featured Drinks -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 md:py-28">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+      <div>
+        <span class="stamp text-teal border-teal mb-3">From the Ventanita</span>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mt-4">What we pour.</h2>
+      </div>
+      <a href={u("/menu")} class="font-mono text-sm uppercase tracking-widest text-coral hover:text-espresso transition-colors border-b-2 border-coral pb-1 self-start sm:self-auto">
+        Full menu →
+      </a>
+    </div>
+    <div class="pour-grid">
+      {[
+        { name: 'Cafecito', desc: 'A shot of pure Cuban espresso, whipped with demerara until golden. The original pick-me-up.', price: '$2.50', size: 'sm' },
+        { name: 'Colada', desc: 'Four shots of cafecito in one cup, four little vasitos to share. Office currency in Miami.', price: '$6.00', size: 'lg' },
+        { name: 'Cortadito', desc: 'Espresso cut with steamed evaporated milk. Sweet, strong, and creamy. Our bestseller.', price: '$4.00', size: 'md' },
+        { name: 'Café con Leche', desc: 'A big, comforting pour of steamed whole milk with a double shot. Breakfast in a cup.', price: '$5.00', size: 'sm' },
+      ].map((drink, i) => (
+        <div class={`pour-card pour-card--${drink.size} border-3 border-espresso relative group hover:bg-paper-dark transition-colors ${i % 2 !== 0 ? 'pour-card--tilt' : ''}`}>
+          <span class="price-tag absolute -top-3 -right-2 text-base sm:text-lg">{drink.price}</span>
+          <h3 class={`font-display font-bold mb-2 ${drink.size === 'lg' ? 'text-3xl sm:text-4xl' : drink.size === 'md' ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}>{drink.name}</h3>
+          <p class="text-sm leading-relaxed text-espresso/75">{drink.desc}</p>
+          <div class="mt-3 border-t border-dashed border-espresso/20 pt-2">
+            <span class="font-mono text-[0.6rem] uppercase tracking-widest text-espresso/40">From the ventanita</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Beans for Sale -->
+  <section class="bg-espresso text-paper py-20 md:py-28">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+        <div>
+          <span class="stamp text-mango border-mango mb-3">Take It Home</span>
+          <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mt-4 text-paper">Our beans.</h2>
+        </div>
+        <a href={u("/menu#beans")} class="font-mono text-sm uppercase tracking-widest text-mango hover:text-paper transition-colors border-b-2 border-mango pb-1 self-start sm:self-auto">
+          All beans →
+        </a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {[
+          { name: 'Madrugada', level: 'Dark Roast', notes: 'Bittersweet chocolate, brown sugar, smoky finish', price: '$18', tagline: 'Our espresso workhorse.' },
+          { name: 'Brisa', level: 'Medium Roast', notes: 'Honey, toasted almond, citrus peel', price: '$18', tagline: 'Smooth and easy-going.' },
+          { name: 'Malecón', level: 'Single Origin', notes: 'Stone fruit, molasses, floral', price: '$22', tagline: 'From a single farm, rotating seasonally.' },
+        ].map(bean => (
+          <div class="border border-cafe/30 p-6">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <h3 class="font-display text-3xl font-bold text-paper">{bean.name}</h3>
+              <span class="font-mono text-lg font-bold text-mango">{bean.price}</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-widest text-mango mb-2">{bean.level}</p>
+            <p class="text-cafe text-sm mb-2">{bean.tagline}</p>
+            <p class="text-cafe/70 text-xs font-mono">{bean.notes}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Marquee />
+
+  <!-- Review Highlight -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 md:py-28">
+    <div class="max-w-3xl">
+      <span class="stamp text-coral border-coral mb-4">What People Say</span>
+      <blockquote class="mt-6">
+        <p class="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] mb-6">
+          &ldquo;Best cortadito outside of my abuela's kitchen. I bring the whole office a colada every Friday. It's the only reason they like me.&rdquo;
+        </p>
+        <footer class="font-mono text-sm text-espresso/60">
+          &ndash; Carolina M., Brickell
+        </footer>
+      </blockquote>
+      <a href={u("/reviews")} class="inline-block mt-8 font-mono text-sm uppercase tracking-widest text-coral hover:text-espresso transition-colors border-b-2 border-coral pb-1">
+        Read all reviews →
+      </a>
+    </div>
+  </section>
+
+  <hr class="double-rule max-w-7xl mx-auto"/>
+
+  <!-- Visit / Hours -->
+  <section class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 md:py-28">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5">
+        <span class="stamp text-teal border-teal mb-4">Come Through</span>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mt-4 mb-6">Find us on<br/>Calle Ocho.</h2>
+        <div class="font-mono text-sm space-y-1 mb-6">
+          <p><span class="text-espresso/50 w-20 inline-block">Mon–Sat</span> 6:30 am – 3:00 pm</p>
+          <p><span class="text-espresso/50 w-20 inline-block">Sunday</span> 7:00 am – 1:00 pm</p>
+        </div>
+        <address class="not-italic text-sm text-espresso/70 mb-6">
+          1418 SW 8th St Suite B<br/>
+          Miami, FL 33135
+        </address>
+        <a href={u("/visit")} class="inline-block bg-coral text-paper font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-espresso transition-colors">
+          Get Directions & Order
+        </a>
+      </div>
+      <div class="md:col-span-6 md:col-start-7">
+        <!-- Stylized map SVG -->
+        <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" aria-label="Stylized map of Brisa Brava location on Calle Ocho">
+          <rect width="400" height="300" rx="4" fill="#EBE0CE"/>
+          <line x1="0" y1="150" x2="400" y2="150" stroke="#C4A882" stroke-width="20"/>
+          <line x1="200" y1="0" x2="200" y2="300" stroke="#C4A882" stroke-width="12"/>
+          <line x1="80" y1="0" x2="80" y2="300" stroke="#C4A882" stroke-width="6" opacity="0.4"/>
+          <line x1="320" y1="0" x2="320" y2="300" stroke="#C4A882" stroke-width="6" opacity="0.4"/>
+          <text x="350" y="143" font-family="monospace" font-size="8" fill="#2C1810" opacity="0.5">SW 8TH ST</text>
+          <text x="204" y="30" font-family="monospace" font-size="7" fill="#2C1810" opacity="0.4" transform="rotate(90, 204, 30)">14TH AVE</text>
+          <circle cx="200" cy="145" r="18" fill="#D94F30"/>
+          <circle cx="200" cy="145" r="8" fill="#F5EDDF"/>
+          <text x="200" y="149" text-anchor="middle" font-family="serif" font-weight="bold" font-size="10" fill="#D94F30">BB</text>
+          <rect x="100" y="60" width="80" height="60" rx="2" fill="#2C1810" opacity="0.06"/>
+          <rect x="220" y="60" width="80" height="60" rx="2" fill="#2C1810" opacity="0.06"/>
+          <rect x="100" y="180" width="80" height="60" rx="2" fill="#2C1810" opacity="0.06"/>
+          <rect x="220" y="180" width="80" height="60" rx="2" fill="#2C1810" opacity="0.06"/>
+          <text x="200" y="195" text-anchor="middle" font-family="serif" font-weight="bold" font-size="11" fill="#2C1810">BRISA BRAVA</text>
+          <text x="200" y="208" text-anchor="middle" font-family="monospace" font-size="7" fill="#D94F30">CALLE OCHO · LITTLE HAVANA</text>
+          <circle cx="310" cy="100" r="3" fill="#3A8C7E" opacity="0.4"/>
+          <circle cx="90" cy="220" r="3" fill="#3A8C7E" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-coral text-paper py-16 md:py-20">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+      <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-4">Life's too short for bad coffee.</h2>
+      <p class="font-mono text-sm uppercase tracking-widest text-paper/80 mb-8">Come taste what real cafecito is about.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={u("/menu")} class="inline-block bg-paper text-espresso font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-espresso hover:text-paper transition-colors">
+          Explore the Menu
+        </a>
+        <a href={u("/visit")} class="inline-block border-2 border-paper text-paper font-mono text-sm uppercase tracking-widest px-6 py-3 hover:bg-paper hover:text-coral transition-colors">
+          Plan Your Visit
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('h1', {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+      });
+
+      document.querySelectorAll('section').forEach(section => {
+        gsap.from(section, {
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 85%',
+            once: true,
+          },
+          y: 40,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power2.out',
+        });
+      });
+    }
+  </script>
+</BaseLayout>
